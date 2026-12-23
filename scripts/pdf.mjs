@@ -4,6 +4,7 @@ import { preview } from 'astro';
 import { chromium } from 'playwright';
 import { builtArticles } from './articles-dist.mjs';
 
+const SITE = 'https://azakian.github.io/maths/';
 const CONCURRENCY = 4;
 const ids = await builtArticles();
 const queue = [...ids];
@@ -42,8 +43,7 @@ async function print(id) {
       margin: { top: '18mm', bottom: '20mm', left: '18mm', right: '18mm' },
       displayHeaderFooter: true,
       headerTemplate: '<span></span>',
-      footerTemplate:
-        '<div style="width:100%;padding:0 18mm;display:flex;justify-content:space-between;font:8px serif;color:#6b7280"><span class="title"></span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>',
+      footerTemplate: `<div style="width:100%;padding:0 18mm;display:flex;justify-content:space-between;font:8px serif;color:#6b7280"><span><span class="title"></span><br>${SITE}${id}/</span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>`,
     });
   } catch (error) {
     errors.push(`${id}: ${error.message}`);
