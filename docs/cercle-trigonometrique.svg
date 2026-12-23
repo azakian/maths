@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 580" role="img" aria-labelledby="titre description">
+  <title id="titre">Le cercle trigonométrique</title>
+  <desc id="description">Cercle de centre O et de rayon 1, gradué en radians. Le point M associé à l'angle θ a pour abscisse cos θ et pour ordonnée sin θ.</desc>
+  <style>
+    svg { --fond: #fdfdfd; --texte: #282728; --discret: #6b7280; --cos: #006cac; --sin: #b4451f; }
+    @media (prefers-color-scheme: dark) {
+      svg { --fond: #212737; --texte: #eaedf3; --discret: #afb9ca; --cos: #6cb8ec; --sin: #ff8a3d; }
+    }
+    text { font: 18px 'Times New Roman', Times, serif; fill: var(--texte); }
+    .fond { fill: var(--fond); }
+    .trait { fill: none; stroke: var(--texte); stroke-width: 2; }
+    .axe { fill: none; stroke: var(--discret); stroke-width: 1.2; }
+    .pointille { stroke: var(--discret); stroke-width: 1.5; stroke-dasharray: 5 5; }
+    .points { fill: var(--discret); }
+    .centre { text-anchor: middle; }
+    .fin { text-anchor: end; }
+    .cos { stroke: var(--cos); stroke-width: 5; stroke-linecap: round; }
+    .sin { stroke: var(--sin); stroke-width: 5; stroke-linecap: round; }
+    .grand { font-size: 20px; font-style: italic; }
+    .texte-cos { fill: var(--cos); }
+    .texte-sin { fill: var(--sin); }
+    .m { fill: var(--texte); }
+  </style>
+  <rect class="fond" width="640" height="580" rx="12" />
+  <path class="axe" d="M40 290H600m-8 -5l8 5l-8 5M320 560V20m-5 8l5 -8l5 8" />
+  <circle class="trait" cx="320" cy="290" r="210" />
+  <g class="points">
+    <circle cx="530" cy="290" r="3.5" />
+    <circle cx="320" cy="80" r="3.5" />
+    <circle cx="110" cy="290" r="3.5" />
+    <circle cx="320" cy="500" r="3.5" />
+    <circle cx="501.87" cy="185" r="3.5" />
+    <circle cx="468.49" cy="141.51" r="3.5" />
+    <circle cx="425" cy="108.13" r="3.5" />
+    <circle cx="215" cy="108.13" r="3.5" />
+    <circle cx="171.51" cy="141.51" r="3.5" />
+    <circle cx="138.13" cy="185" r="3.5" />
+    <circle cx="138.13" cy="395" r="3.5" />
+    <circle cx="171.51" cy="438.49" r="3.5" />
+    <circle cx="215" cy="471.87" r="3.5" />
+    <circle cx="425" cy="471.87" r="3.5" />
+    <circle cx="468.49" cy="438.49" r="3.5" />
+    <circle cx="501.87" cy="395" r="3.5" />
+  </g>
+  <g class="centre">
+    <text x="527.85" y="176">π/6</text>
+    <text x="489.71" y="126.29">π/4</text>
+    <text x="440" y="88.15">π/3</text>
+    <text x="200" y="88.15">2π/3</text>
+    <text x="150.29" y="126.29">3π/4</text>
+    <text x="112.15" y="176">5π/6</text>
+    <text x="112.15" y="416">7π/6</text>
+    <text x="150.29" y="465.71">5π/4</text>
+    <text x="200" y="503.85">4π/3</text>
+    <text x="440" y="503.85">5π/3</text>
+    <text x="489.71" y="465.71">7π/4</text>
+    <text x="527.85" y="416">11π/6</text>
+  </g>
+  <text x="540" y="280">0</text>
+  <text x="540" y="312">2π</text>
+  <text x="330" y="68">π/2</text>
+  <text class="fin" x="100" y="280">π</text>
+  <text x="330" y="524">3π/2</text>
+  <path class="pointille" d="M320 123.4H447.84V290" fill="none" />
+  <path class="cos" d="M320 290H447.84" />
+  <path class="sin" d="M320 290V123.4" />
+  <path class="trait" d="M320 290L447.84 123.4M366 290A46 46 0 0 0 348 253.51" />
+  <circle class="m" cx="447.84" cy="123.4" r="6" />
+  <text class="grand centre" x="377.4" y="267.69">θ</text>
+  <text class="grand fin" x="429.84" y="146.4">M</text>
+  <text class="grand fin" x="310" y="312">O</text>
+  <text class="grand centre texte-cos" x="383.92" y="316">cos θ</text>
+  <text class="grand fin texte-sin" x="308" y="212.7">sin θ</text>
+</svg>
