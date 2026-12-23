@@ -22,7 +22,7 @@ const journal = url('journal/');
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
-    <title>{title ?? 'Carnet de maths'}</title>
+    <title>{title ?? 'Maths de Zak'}</title>
     <script is:inline>
       // Before first paint, otherwise the page flashes in the system theme.
       if (localStorage.getItem('theme'))
@@ -32,7 +32,7 @@ const journal = url('journal/');
   <body>
     <header class="site-header">
       <a class="brand" href={url()}>
-        Carnet de maths
+        Maths de Zak
       </a>
       <nav aria-label="Navigation principale">
         <a href={journal} aria-current={Astro.url.pathname === journal ? 'page' : undefined}>
