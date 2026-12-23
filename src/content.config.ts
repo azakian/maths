@@ -6,7 +6,6 @@ const articles = defineCollection({
   loader: glob({ pattern: '**/*.mdx', base: './src/content/articles' }),
   schema: z.strictObject({
     title: z.string().min(1),
-    description: z.string().min(1),
     type: z.enum(['cours', 'demonstration', 'exercice']),
     tags: z.array(z.string()).default([]),
     date: z.coerce.date(),

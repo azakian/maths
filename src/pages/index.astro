@@ -10,12 +10,8 @@ const sections = themes.map((theme) => ({
 }));
 ---
 
-<Base description="Cours, démonstrations et exercices de mathématiques, avec une version PDF de chaque article.">
-  <h1>Je me remets aux maths</h1>
-  <p class="lead">
-    Cours, démonstrations et exercices que j'écris au fil de mes révisions. Chaque article existe aussi en
-    PDF.
-  </p>
+<Base>
+  <h1 class="sr-only">Carnet de maths</h1>
 
   <div class="themes">
     {sections.map(({ theme, articles }) => (
@@ -23,8 +19,7 @@ const sections = themes.map((theme) => ({
         <h2>
           <a href={url(`${theme.slug}/`)}>{theme.label}</a>
         </h2>
-        <p>{theme.description}</p>
-        {articles.length ? (
+        {articles.length > 0 && (
           <ul>
             {articles.slice(0, 5).map((a) => (
               <li>
@@ -32,10 +27,6 @@ const sections = themes.map((theme) => ({
               </li>
             ))}
           </ul>
-        ) : (
-          <p>
-            <small>Pas encore d'article.</small>
-          </p>
         )}
       </section>
     ))}

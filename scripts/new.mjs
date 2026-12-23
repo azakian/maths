@@ -45,7 +45,6 @@ await writeFile(
   file,
   `---
 title: ${JSON.stringify(title)}
-description: À compléter
 type: ${values.type}
 tags: []
 date: ${today}

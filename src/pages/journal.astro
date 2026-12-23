@@ -1,7 +1,7 @@
 ---
 import ArticleList from '../components/ArticleList.astro';
 import Base from '../layouts/Base.astro';
-import { formatMonth, getArticles, TYPES, type Article, type Type } from '../lib/articles';
+import { formatMonth, getArticles, type Article } from '../lib/articles';
 
 const articles = await getArticles();
 const months = new Map<string, Article[]>();
@@ -9,21 +9,13 @@ for (const article of articles) {
   const month = formatMonth(article.data.date);
   months.set(month, [...(months.get(month) ?? []), article]);
 }
-const count = (list: Article[]) =>
-  (Object.keys(TYPES) as Type[])
-    .map((type) => ({ type, n: list.filter((a) => a.data.type === type).length }))
-    .filter(({ n }) => n)
-    .map(({ type, n }) => `${n} ${(n > 1 ? TYPES[type].pluriel : TYPES[type].label).toLowerCase()}`)
-    .join(', ');
 ---
 
-<Base title="Journal" description="Ma progression en mathématiques, mois par mois.">
+<Base title="Journal">
   <h1>Journal</h1>
-  <p class="lead">Depuis le début : {count(articles) || 'aucun article'}.</p>
   {[...months].map(([month, list]) => (
     <section>
       <h2 class="month">{month}</h2>
-      <p>{count(list)}</p>
       <ArticleList articles={list} showTheme />
     </section>
   ))}

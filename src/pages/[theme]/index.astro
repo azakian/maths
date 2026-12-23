@@ -16,14 +16,12 @@ const groups = (Object.keys(TYPES) as Type[])
   .filter((group) => group.articles.length);
 ---
 
-<Base title={theme.label} description={theme.description}>
+<Base title={theme.label}>
   <h1>{theme.label}</h1>
-  <p class="lead">{theme.description}</p>
   {groups.map((group) => (
     <section>
       <h2>{TYPES[group.type].pluriel}</h2>
       <ArticleList articles={group.articles} />
     </section>
   ))}
-  {!groups.length && <p>Pas encore d'article.</p>}
 </Base>

@@ -21,7 +21,6 @@ const { articles, showTheme = false } = Astro.props;
         {formatDate(article.data.date)} · {TYPES[article.data.type].label}
         {showTheme && ` · ${themeOf(article).label}`}
       </small>
-      <p>{article.data.description}</p>
     </li>
   ))}
 </ul>

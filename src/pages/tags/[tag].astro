@@ -21,7 +21,7 @@ interface Props {
 const { label, articles } = Astro.props;
 ---
 
-<Base title={`Catégorie : ${label}`} description={`Articles de la catégorie ${label}.`}>
+<Base title={`Catégorie : ${label}`}>
   <h1>Catégorie : {label}</h1>
   <ArticleList articles={articles} showTheme />
 </Base>

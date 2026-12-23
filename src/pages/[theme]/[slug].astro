@@ -32,14 +32,13 @@ const prerequis = data.prerequis.map((id) => all.find((a) => a.id === id)!);
 const voisins = all.filter((a) => a.id !== article.id && themeOf(a).slug === theme.slug);
 ---
 
-<Base title={data.title} description={data.description}>
+<Base title={data.title}>
   <article data-pagefind-body>
     <p class="meta" data-pagefind-ignore>
       <a href={url(`${theme.slug}/`)}>{theme.label}</a> · {TYPES[data.type].label} ·{' '}
       <time datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date)}</time>
     </p>
     <h1>{data.title}</h1>
-    <p class="lead">{data.description}</p>
     <div class="actions no-print">
       {import.meta.env.PROD ? (
         <a class="button" href={pdfUrl(article)} data-pagefind-ignore>
