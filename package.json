@@ -17,6 +17,7 @@
   "dependencies": {
     "@astrojs/markdown-remark": "^7.4.0",
     "@astrojs/mdx": "^8.2.1",
+    "@fontsource-variable/google-sans-code": "^5.3.3",
     "@fontsource-variable/source-serif-4": "^5.3.2",
     "astro": "^7.5.3",
     "astro-pagefind": "^2.0.1",

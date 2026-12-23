@@ -1,9 +1,11 @@
 ---
+import '@fontsource-variable/google-sans-code/wght.css';
 import '@fontsource-variable/source-serif-4/wght.css';
 import '@fontsource-variable/source-serif-4/wght-italic.css';
 import 'katex/dist/katex.min.css';
 import '../styles/global.css';
 import Search from 'astro-pagefind/components/Search.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
 import { url } from '../lib/articles';
 
 interface Props {
@@ -11,6 +13,7 @@ interface Props {
   description: string;
 }
 const { title, description } = Astro.props;
+const journal = url('journal/');
 ---
 
 <!doctype html>
@@ -22,6 +25,11 @@ const { title, description } = Astro.props;
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
     <title>{title ?? 'Carnet de maths'}</title>
+    <script is:inline>
+      // Before first paint, otherwise the page flashes in the system theme.
+      if (localStorage.getItem('theme'))
+        document.documentElement.dataset.theme = localStorage.getItem('theme');
+    </script>
   </head>
   <body>
     <header class="site-header">
@@ -29,11 +37,14 @@ const { title, description } = Astro.props;
         Carnet de maths
       </a>
       <nav aria-label="Navigation principale">
-        <a href={url('journal/')}>Journal</a>
+        <a href={journal} aria-current={Astro.url.pathname === journal ? 'page' : undefined}>
+          Journal
+        </a>
       </nav>
       <div class="search">
         <Search searchboxOptions={{ placeholder: 'Rechercher un article' }} />
       </div>
+      <ThemeToggle />
     </header>
     <main>
       <slot />

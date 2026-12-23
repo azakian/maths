@@ -43,7 +43,7 @@ async function print(id) {
       displayHeaderFooter: true,
       headerTemplate: '<span></span>',
       footerTemplate:
-        '<div style="width:100%;padding:0 18mm;display:flex;justify-content:space-between;font:8px serif;color:#566463"><span class="title"></span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>',
+        '<div style="width:100%;padding:0 18mm;display:flex;justify-content:space-between;font:8px serif;color:#6b7280"><span class="title"></span><span><span class="pageNumber"></span> / <span class="totalPages"></span></span></div>',
     });
   } catch (error) {
     errors.push(`${id}: ${error.message}`);

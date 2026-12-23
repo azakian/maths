@@ -13,11 +13,15 @@ const { articles, showTheme = false } = Astro.props;
     <li>
       <a href={articleUrl(article)}>{article.data.title}</a>
       {article.data.draft && <strong> (brouillon)</strong>}
-      <p>{article.data.description}</p>
+      <br />
       <small>
-        {TYPES[article.data.type].label}
-        {showTheme && ` · ${themeOf(article).label}`} · {formatDate(article.data.date)}
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M4 6h16v14H4zM8 3v5M16 3v5M4 11h16" />
+        </svg>
+        {formatDate(article.data.date)} · {TYPES[article.data.type].label}
+        {showTheme && ` · ${themeOf(article).label}`}
       </small>
+      <p>{article.data.description}</p>
     </li>
   ))}
 </ul>
