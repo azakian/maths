@@ -1,0 +1,74 @@
+---
+// Not listed in the package's exports, hence the direct path.
+import '../../node_modules/jsxgraph/distrib/jsxgraph.css';
+import type { Config } from './planche';
+
+interface Props extends Omit<Config, 'repereOrthonorme'> {
+  repereOrthonorme?: boolean;
+  legende: string;
+}
+const { legende, elements, x, y, axes, repereOrthonorme = false } = Astro.props;
+const config: Config = { elements, x, y, axes, repereOrthonorme };
+const ratio = repereOrthonorme ? `${x[1] - x[0]} / ${y[1] - y[0]}` : '4 / 3';
+---
+
+<figure class="planche">
+  <div
+    data-planche={JSON.stringify(config)}
+    role="img"
+    aria-label={legende}
+    style={`aspect-ratio: ${ratio}`}
+  ></div>
+  <figcaption>{legende}</figcaption>
+</figure>
+
+<script>
+  import JXG from 'jsxgraph';
+  import type { Config } from './planche';
+
+  const COULEURS = ['#1f5f5b', '#b4451f', '#5b3f9e', '#8a6a00'];
+
+  function dessiner(div: HTMLElement, index: number) {
+    div.id ||= `planche-${index}`;
+    const { elements, x, y, axes, repereOrthonorme } = JSON.parse(div.dataset.planche!) as Config;
+    const board = JXG.JSXGraph.initBoard(div.id, {
+      boundingbox: [x[0], y[1], x[1], y[0]],
+      axis: axes,
+      keepaspectratio: repereOrthonorme,
+      showCopyright: false,
+      showNavigation: false,
+      pan: { enabled: false },
+      zoom: { wheel: false },
+    });
+    let courbes = 0;
+    for (const { type, parents, nom, options } of elements) {
+      const courbe = type === 'functiongraph';
+      const couleur = COULEURS[(courbe ? courbes++ : 0) % COULEURS.length];
+      const element = board.create(type as 'point', parents as never, {
+        ...(nom && { id: nom, name: nom }),
+        ...(courbe && { strokeWidth: 2.5 }),
+        strokeColor: couleur,
+        ...(type === 'point' || type === 'glider' ? { fillColor: couleur } : {}),
+        ...options,
+      });
+      if (courbe) {
+        // JSXGraph only logs a warning for an unknown variable: an uncomputable curve must fail here.
+        const f = element as unknown as { Y(t: number): number };
+        const pas = (x[1] - x[0]) / 97;
+        if (!Array.from({ length: 96 }, (_, i) => f.Y(x[0] + (i + 1) * pas)).some(Number.isFinite)) {
+          throw new Error(`fonction incalculable : ${parents[0]}`);
+        }
+      }
+    }
+  }
+
+  document.querySelectorAll<HTMLElement>('[data-planche]').forEach((div, index) => {
+    try {
+      dessiner(div, index);
+      div.dataset.etat = 'pret';
+    } catch (error) {
+      div.dataset.etat = 'erreur';
+      div.textContent = `Figure invalide : ${error instanceof Error ? error.message : error}`;
+    }
+  });
+</script>

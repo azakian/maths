@@ -1,0 +1,46 @@
+---
+import ArticleList from '../components/ArticleList.astro';
+import Base from '../layouts/Base.astro';
+import { articleUrl, getArticles, themeOf, themes, TYPES, url } from '../lib/articles';
+
+const articles = await getArticles();
+const sections = themes.map((theme) => ({
+  theme,
+  articles: articles.filter((a) => themeOf(a).slug === theme.slug),
+}));
+---
+
+<Base description="Cours, démonstrations et exercices de mathématiques, avec une version PDF de chaque article.">
+  <h1>Je me remets aux maths</h1>
+  <p class="lead">
+    Cours, démonstrations et exercices que j'écris au fil de mes révisions. Chaque article existe aussi en
+    PDF.
+  </p>
+
+  <div class="themes">
+    {sections.map(({ theme, articles }) => (
+      <section>
+        <h2>
+          <a href={url(`${theme.slug}/`)}>{theme.label}</a>
+        </h2>
+        <p>{theme.description}</p>
+        {articles.length ? (
+          <ul>
+            {articles.slice(0, 5).map((a) => (
+              <li>
+                <a href={articleUrl(a)}>{a.data.title}</a> <small>{TYPES[a.data.type].label}</small>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p>
+            <small>Pas encore d'article.</small>
+          </p>
+        )}
+      </section>
+    ))}
+  </div>
+
+  <h2>Derniers ajouts</h2>
+  <ArticleList articles={articles.slice(0, 5)} showTheme />
+</Base>

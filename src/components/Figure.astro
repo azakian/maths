@@ -1,0 +1,16 @@
+---
+import Planche from './Planche.astro';
+import type { Element } from './planche';
+
+interface Props {
+  /** JSXGraph elements, in order. Name one with `nom` to reuse it in later `parents`. */
+  elements: Element[];
+  x?: [number, number];
+  y?: [number, number];
+  axes?: boolean;
+  legende: string;
+}
+const { elements, x = [-5, 5], y = [-5, 5], axes = false, legende } = Astro.props;
+---
+
+<Planche elements={elements} x={x} y={y} axes={axes} legende={legende} repereOrthonorme />

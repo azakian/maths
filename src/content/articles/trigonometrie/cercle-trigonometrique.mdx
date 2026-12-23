@@ -1,0 +1,57 @@
+---
+title: Le cercle trigonométrique
+description: Lire le cosinus et le sinus d'un angle sur un cercle de rayon 1.
+type: cours
+tags: [cosinus, sinus, cercle]
+date: 2026-12-23
+---
+
+<Definition titre="cosinus et sinus">
+
+Dans un repère orthonormé d'origine $O$, le cercle trigonométrique est le cercle de centre $O$ et de rayon $1$, parcouru dans le sens inverse des aiguilles d'une montre.
+
+À tout réel $\theta$ correspond un point $M$ du cercle, obtenu en parcourant une longueur $\theta$ depuis le point $(1, 0)$. Le cosinus de $\theta$ est l'abscisse de $M$, et son sinus est l'ordonnée de $M$ :
+
+$$
+M(\cos\theta,\ \sin\theta).
+$$
+
+</Definition>
+
+<Figure
+  axes
+  x={[-1.6, 1.6]}
+  y={[-1.4, 1.4]}
+  elements={[
+    { type: 'point', parents: [0, 0], nom: 'O', options: { fixed: true, size: 2, label: { offset: [-16, -12] } } },
+    { type: 'circle', parents: ['O', 1], nom: 'C', options: { withLabel: false, fixed: true } },
+    { type: 'glider', parents: [0.7071, 0.7071, 'C'], nom: 'M', options: { size: 5 } },
+    { type: 'point', parents: ['X(M)', '0'], nom: 'H', options: { size: 2, name: 'cos θ', label: { offset: [-10, -14] } } },
+    { type: 'point', parents: ['0', 'Y(M)'], nom: 'K', options: { size: 2, name: 'sin θ', label: { offset: [-38, 0] } } },
+    { type: 'segment', parents: ['O', 'M'] },
+    { type: 'segment', parents: ['M', 'H'], options: { dash: 2 } },
+    { type: 'segment', parents: ['M', 'K'], options: { dash: 2 } },
+  ]}
+  legende="Le point M sur le cercle, avec son cosinus en abscisse et son sinus en ordonnée. Sur le site, M se déplace."
+/>
+
+## La relation fondamentale
+
+<Theoreme>
+
+Pour tout $\theta \in \R$, $\cos^2\theta + \sin^2\theta = 1$.
+
+</Theoreme>
+
+<Preuve>
+
+Le point $M(\cos\theta, \sin\theta)$ est sur le cercle de centre $O$ et de rayon $1$, donc $OM^2 = 1$. Or, dans un repère orthonormé, $OM^2 = \cos^2\theta + \sin^2\theta$.
+
+</Preuve>
+
+## Valeurs à connaître
+
+| $\theta$     | $0$ | $\frac{\pi}{6}$      | $\frac{\pi}{4}$      | $\frac{\pi}{3}$      | $\frac{\pi}{2}$ |
+| ------------ | --- | -------------------- | -------------------- | -------------------- | --------------- |
+| $\cos\theta$ | $1$ | $\frac{\sqrt{3}}{2}$ | $\frac{\sqrt{2}}{2}$ | $\frac{1}{2}$        | $0$             |
+| $\sin\theta$ | $0$ | $\frac{1}{2}$        | $\frac{\sqrt{2}}{2}$ | $\frac{\sqrt{3}}{2}$ | $1$             |

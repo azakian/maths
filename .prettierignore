@@ -1,0 +1,5 @@
+dist
+.astro
+package-lock.json
+# Prettier's MDX parser does not understand $...$ and rewrites formulas
+*.mdx

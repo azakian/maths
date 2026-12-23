@@ -1,0 +1,11 @@
+---
+interface Props {
+  titre?: string;
+}
+const { titre } = Astro.props;
+---
+
+<section class="bloc definition">
+  <p class="bloc-titre">Définition{titre && ` : ${titre}`}</p>
+  <slot />
+</section>

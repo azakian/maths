@@ -1,0 +1,76 @@
+---
+title: Nombre dérivé et tangente
+description: Du taux d'accroissement à la pente de la tangente.
+type: cours
+tags: [dérivée, tangente, limite]
+date: 2026-12-23
+---
+
+## Taux d'accroissement
+
+Soit $f$ une fonction définie sur un intervalle ouvert $I$ de $\R$, et $a \in I$. Pour $h \neq 0$ tel que $a + h \in I$, le taux d'accroissement de $f$ entre $a$ et $a + h$ est
+
+$$
+\frac{f(a+h) - f(a)}{h}.
+$$
+
+C'est la pente de la droite qui passe par les points d'abscisses $a$ et $a + h$ de la courbe.
+
+<Definition titre="nombre dérivé">
+
+La fonction $f$ est **dérivable en $a$** si ce taux admet une limite finie quand $h$ tend vers $0$. Cette limite est le nombre dérivé de $f$ en $a$ :
+
+$$
+f'(a) = \deriv{f}{x}(a) = \lim_{h \to 0} \frac{f(a+h) - f(a)}{h}.
+$$
+
+</Definition>
+
+## Tangente
+
+Quand $h$ tend vers $0$, la droite sécante se rapproche de la tangente à la courbe au point d'abscisse $a$. Sa pente est $f'(a)$, donc son équation est
+
+$$
+y = f'(a)(x - a) + f(a).
+$$
+
+<Exemple titre="la fonction carré en 1">
+
+Pour $f(x) = x^2$ et $a = 1$ :
+
+$$
+\frac{(1+h)^2 - 1}{h} = \frac{2h + h^2}{h} = 2 + h \tendvers{h \to 0} 2.
+$$
+
+Donc $f'(1) = 2$, et la tangente a pour équation $y = 2x - 1$.
+
+</Exemple>
+
+<Graphe
+  fonctions={['x^2', '2*x-1']}
+  x={[-3, 3]}
+  y={[-2, 6]}
+  legende="La parabole y = x² et sa tangente au point d'abscisse 1."
+/>
+
+## Dérivable implique continue
+
+<Theoreme>
+
+Si $f$ est dérivable en $a$, alors $f$ est continue en $a$.
+
+</Theoreme>
+
+<Preuve>
+
+Pour $h \neq 0$, on écrit
+
+$$
+f(a+h) - f(a) = h \times \frac{f(a+h) - f(a)}{h}.
+$$
+
+Quand $h$ tend vers $0$, le second facteur tend vers $f'(a)$, qui est fini. Le produit tend donc vers $0 \times f'(a) = 0$, c'est-à-dire $f(a+h) \tendvers{h \to 0} f(a)$.
+
+</Preuve>
+
+La réciproque est fausse : $x \mapsto \abs{x}$ est continue en $0$ sans y être dérivable, car son taux d'accroissement vaut $1$ à droite et $-1$ à gauche.

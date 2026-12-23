@@ -1,0 +1,53 @@
+---
+title: Dérivée de 1/u
+description: Preuve de la formule à partir du taux d'accroissement.
+type: demonstration
+tags: [dérivée, fonction composée]
+date: 2026-12-23
+prerequis: [analyse/nombre-derive]
+---
+
+<Theoreme>
+
+Soit $u$ une fonction dérivable sur un intervalle ouvert $I$, qui ne s'annule pas sur $I$. Alors $\frac{1}{u}$ est dérivable sur $I$ et
+
+$$
+\left(\frac{1}{u}\right)' = -\frac{u'}{u^2}.
+$$
+
+</Theoreme>
+
+<Preuve>
+
+Soit $x \in I$ et $h \neq 0$ tel que $x + h \in I$. On réduit le taux d'accroissement de $\frac{1}{u}$ au même dénominateur :
+
+$$
+\begin{aligned}
+\frac{1}{h}\left(\frac{1}{u(x+h)} - \frac{1}{u(x)}\right)
+&= \frac{1}{h} \times \frac{u(x) - u(x+h)}{u(x+h)\,u(x)} \\
+&= -\frac{u(x+h) - u(x)}{h} \times \frac{1}{u(x+h)\,u(x)}.
+\end{aligned}
+$$
+
+Quand $h$ tend vers $0$ :
+
+- le premier facteur tend vers $-u'(x)$, car $u$ est dérivable en $x$ ;
+- $u(x+h)$ tend vers $u(x)$, car une fonction dérivable est continue. Comme $u(x) \neq 0$, le second facteur tend vers $\frac{1}{u(x)^2}$.
+
+Le produit tend donc vers $-\frac{u'(x)}{u(x)^2}$.
+
+</Preuve>
+
+<Exemple titre="la fonction inverse">
+
+Avec $u(x) = x$ sur $\left]0, +\infty\right[$ ou $\left]-\infty, 0\right[$, on a $u'(x) = 1$, donc
+
+$$
+\left(\frac{1}{x}\right)' = -\frac{1}{x^2}.
+$$
+
+La dérivée est toujours négative : la fonction inverse décroît sur chacun des deux intervalles.
+
+</Exemple>
+
+<Graphe fonctions={['1/x', '-1/x^2']} legende="La fonction inverse (en vert) et sa dérivée (en orange)." />

@@ -1,0 +1,45 @@
+---
+import '@fontsource-variable/source-serif-4/wght.css';
+import '@fontsource-variable/source-serif-4/wght-italic.css';
+import 'katex/dist/katex.min.css';
+import '../styles/global.css';
+import Search from 'astro-pagefind/components/Search.astro';
+import { url } from '../lib/articles';
+
+interface Props {
+  title?: string;
+  description: string;
+}
+const { title, description } = Astro.props;
+---
+
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href={url('favicon.svg')} type="image/svg+xml" />
+    <title>{title ?? 'Carnet de maths'}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href={url()}>
+        Carnet de maths
+      </a>
+      <nav aria-label="Navigation principale">
+        <a href={url('journal/')}>Journal</a>
+      </nav>
+      <div class="search">
+        <Search searchboxOptions={{ placeholder: 'Rechercher un article' }} />
+      </div>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      Textes sous licence <a href="https://creativecommons.org/licenses/by/4.0/deed.fr">CC BY 4.0</a>
+    </footer>
+  </body>
+</html>

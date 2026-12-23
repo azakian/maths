@@ -1,0 +1,262 @@
+:root {
+  color-scheme: light dark;
+  --fond: light-dark(#fbfcfb, #14191a);
+  --surface: light-dark(#eef4f2, #1e2727);
+  --texte: light-dark(#1b2424, #e2e9e7);
+  --discret: light-dark(#566463, #9fb0ad);
+  --accent: light-dark(#1f5f5b, #79c9c0);
+  --trait: light-dark(#cfdbd8, #35423f);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--fond);
+  color: var(--texte);
+  font:
+    1.0625rem/1.65 'Source Serif 4 Variable',
+    Georgia,
+    serif;
+}
+a {
+  color: var(--accent);
+  text-underline-offset: 0.15em;
+}
+small,
+.meta,
+figcaption {
+  color: var(--discret);
+  font-size: 0.875rem;
+}
+main,
+.site-header,
+.site-footer {
+  max-width: 46rem;
+  margin-inline: auto;
+  padding: 1rem 1.25rem;
+}
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--trait);
+}
+.brand {
+  color: var(--texte);
+  font-weight: 700;
+  text-decoration: none;
+}
+.search {
+  flex: 1 1 14rem;
+  --pf-font: inherit;
+  --pf-background: var(--fond);
+  --pf-hover: var(--surface);
+  --pf-border: var(--trait);
+  --pf-border-focus: var(--accent);
+  --pf-outline-focus: var(--accent);
+  --pf-text: var(--texte);
+  --pf-text-secondary: var(--discret);
+  --pf-text-muted: var(--discret);
+  --pf-mark: var(--texte);
+}
+.site-footer {
+  margin-top: 3rem;
+  border-top: 1px solid var(--trait);
+  color: var(--discret);
+  font-size: 0.875rem;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.2;
+  text-wrap: balance;
+}
+h1 {
+  margin: 1.5rem 0 0.75rem;
+  font-size: clamp(1.8rem, 1.4rem + 2vw, 2.5rem);
+}
+h2 {
+  margin-top: 2.25rem;
+}
+.lead {
+  color: var(--discret);
+  font-size: 1.15rem;
+}
+.month::first-letter {
+  text-transform: uppercase;
+}
+
+.themes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
+  gap: 0 2.5rem;
+}
+.themes section {
+  border-top: 2px solid var(--accent);
+  margin-top: 1.5rem;
+}
+.themes h2 {
+  margin: 0.75rem 0 0.25rem;
+  font-size: 1.3rem;
+}
+.themes p {
+  margin: 0;
+}
+.themes ul {
+  margin: 0.5rem 0 0;
+  padding-left: 1.1rem;
+}
+.article-list {
+  padding: 0;
+  list-style: none;
+}
+.article-list li {
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--trait);
+}
+.article-list p {
+  margin: 0.1rem 0;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1rem;
+}
+.button {
+  padding: 0.35rem 0.9rem;
+  border-radius: 0.35rem;
+  background: var(--accent);
+  color: var(--fond);
+  text-decoration: none;
+}
+.bloc {
+  margin: 1.5rem 0;
+  padding: 0.9rem 1.2rem;
+  border-radius: 0.4rem;
+  background: var(--surface);
+}
+.exemple {
+  border: 1px solid var(--trait);
+  background: none;
+}
+.bloc-titre {
+  margin: 0 0 0.4rem;
+  color: var(--accent);
+  font-weight: 700;
+}
+.bloc > :last-child {
+  margin-bottom: 0;
+}
+.cqfd {
+  margin: 0;
+  text-align: right;
+}
+.solution {
+  margin: 1.25rem 0;
+  padding: 0.6rem 1.2rem;
+  border: 1px solid var(--trait);
+  border-radius: 0.4rem;
+}
+.solution summary {
+  color: var(--accent);
+  font-weight: 700;
+  cursor: pointer;
+}
+.katex-display {
+  overflow: auto hidden;
+  padding-block: 0.25rem;
+}
+article table {
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  margin: 1.5rem auto;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+article :is(th, td) {
+  padding: 0.5rem 1rem;
+  border-bottom: 1px solid var(--trait);
+  text-align: center;
+}
+article th {
+  border-bottom: 2px solid var(--accent);
+}
+figure {
+  margin: 1.75rem 0;
+}
+article img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+  margin-inline: auto;
+}
+.planche > div {
+  width: 100%;
+  max-width: 32rem;
+  margin-inline: auto;
+  border: 1px solid var(--trait);
+  border-radius: 0.4rem;
+  background: #fff;
+  color: #1b2424;
+}
+figcaption {
+  margin-top: 0.5rem;
+  text-align: center;
+}
+
+@page {
+  size: A4;
+}
+@media print {
+  :root {
+    color-scheme: light;
+  }
+  body {
+    background: none;
+    font-size: 11pt;
+  }
+  main {
+    max-width: none;
+    padding: 0;
+  }
+  .site-header,
+  .site-footer,
+  .no-print {
+    display: none;
+  }
+  h1 {
+    margin-top: 0;
+    font-size: 22pt;
+  }
+  h2,
+  h3,
+  .bloc-titre,
+  summary {
+    break-after: avoid;
+  }
+  .bloc,
+  figure,
+  table,
+  .katex-display {
+    break-inside: avoid;
+  }
+  .planche > div {
+    max-width: 11cm;
+  }
+  .solution {
+    padding: 0;
+    border: 0;
+  }
+  .solution summary {
+    list-style: none;
+  }
+  p {
+    orphans: 3;
+    widows: 3;
+  }
+}

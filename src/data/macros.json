@@ -1,0 +1,11 @@
+{
+  "\\N": "\\mathbb{N}",
+  "\\Z": "\\mathbb{Z}",
+  "\\Q": "\\mathbb{Q}",
+  "\\R": "\\mathbb{R}",
+  "\\C": "\\mathbb{C}",
+  "\\abs": "\\left|#1\\right|",
+  "\\norm": "\\left\\|#1\\right\\|",
+  "\\deriv": "\\frac{\\mathrm{d}#1}{\\mathrm{d}#2}",
+  "\\tendvers": "\\xrightarrow[#1]{}"
+}

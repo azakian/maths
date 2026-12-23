@@ -1,0 +1,41 @@
+---
+title: Résoudre une équation du second degré
+description: Discriminant, racines et signe d'un trinôme.
+type: exercice
+tags: [discriminant, racines, trinôme]
+date: 2026-12-23
+---
+
+## Rappel
+
+Pour $a \neq 0$, le discriminant de $ax^2 + bx + c$ est $\Delta = b^2 - 4ac$. Si $\Delta > 0$, l'équation $ax^2 + bx + c = 0$ a deux solutions réelles :
+
+$$
+x_1 = \frac{-b - \sqrt{\Delta}}{2a} \qquad \text{et} \qquad x_2 = \frac{-b + \sqrt{\Delta}}{2a}.
+$$
+
+## Énoncé
+
+On considère $f(x) = x^2 - 5x + 6$ pour $x \in \R$.
+
+1. Résoudre $f(x) = 0$.
+2. Factoriser $f(x)$.
+3. Résoudre $f(x) < 0$.
+
+<Solution>
+
+**1.** Ici $a = 1$, $b = -5$ et $c = 6$, donc $\Delta = (-5)^2 - 4 \times 1 \times 6 = 1$. Comme $\Delta > 0$, il y a deux solutions :
+
+$$
+x_1 = \frac{5 - 1}{2} = 2 \qquad \text{et} \qquad x_2 = \frac{5 + 1}{2} = 3.
+$$
+
+**2.** On en déduit $f(x) = (x - 2)(x - 3)$. En développant, on retrouve bien $x^2 - 5x + 6$.
+
+**3.** Un trinôme est du signe de $a$ à l'extérieur de ses racines, et du signe contraire entre elles. Ici $a = 1 > 0$ :
+
+![Droite réelle : f est positive avant 2, négative entre 2 et 3, positive après 3](./signe-trinome.svg)
+
+L'ensemble des solutions est donc $\left]2, 3\right[$.
+
+</Solution>

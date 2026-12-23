@@ -1,0 +1,11 @@
+---
+interface Props {
+  titre?: string;
+}
+const { titre = 'Corrigé' } = Astro.props;
+---
+
+<details class="solution">
+  <summary>{titre}</summary>
+  <slot />
+</details>

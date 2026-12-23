@@ -1,0 +1,20 @@
+---
+import Planche from './Planche.astro';
+
+interface Props {
+  /** Expressions in x, e.g. "x^2", "1/x", "sin(x)" */
+  fonctions: string[];
+  x?: [number, number];
+  y?: [number, number];
+  legende: string;
+}
+const { fonctions, x = [-5, 5], y = [-5, 5], legende } = Astro.props;
+---
+
+<Planche
+  x={x}
+  y={y}
+  legende={legende}
+  axes
+  elements={fonctions.map((f) => ({ type: 'functiongraph', parents: [f] }))}
+/>

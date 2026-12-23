@@ -1,0 +1,80 @@
+---
+import { render } from 'astro:content';
+import * as mdxComponents from '../../components/mdx';
+import Base from '../../layouts/Base.astro';
+import {
+  articleUrl,
+  formatDate,
+  getArticles,
+  pdfUrl,
+  tagUrl,
+  themeOf,
+  TYPES,
+  url,
+  type Article,
+} from '../../lib/articles';
+
+export async function getStaticPaths() {
+  return (await getArticles()).map((article) => {
+    const [theme, slug] = article.id.split('/');
+    return { params: { theme, slug }, props: { article } };
+  });
+}
+interface Props {
+  article: Article;
+}
+const { article } = Astro.props;
+const { data } = article;
+const theme = themeOf(article);
+const { Content } = await render(article);
+const all = await getArticles();
+const prerequis = data.prerequis.map((id) => all.find((a) => a.id === id)!);
+const voisins = all.filter((a) => a.id !== article.id && themeOf(a).slug === theme.slug);
+---
+
+<Base title={data.title} description={data.description}>
+  <article data-pagefind-body>
+    <p class="meta" data-pagefind-ignore>
+      <a href={url(`${theme.slug}/`)}>{theme.label}</a> · {TYPES[data.type].label} ·{' '}
+      <time datetime={data.date.toISOString().slice(0, 10)}>{formatDate(data.date)}</time>
+    </p>
+    <h1>{data.title}</h1>
+    <p class="lead">{data.description}</p>
+    <div class="actions no-print">
+      {import.meta.env.PROD ? (
+        <a class="button" href={pdfUrl(article)} data-pagefind-ignore>
+          Ouvrir le PDF
+        </a>
+      ) : (
+        <small>PDF généré par « npm run build »</small>
+      )}
+      {data.tags.map((tag) => (
+        <a href={tagUrl(tag)}>{tag}</a>
+      ))}
+    </div>
+    {prerequis.length > 0 && (
+      <p class="prerequis" data-pagefind-ignore>
+        Prérequis :{' '}
+        {prerequis.map((a, i) => (
+          <>
+            {i > 0 && ', '}
+            <a href={articleUrl(a)}>{a.data.title}</a>
+          </>
+        ))}
+      </p>
+    )}
+    <Content components={mdxComponents} />
+  </article>
+  {voisins.length > 0 && (
+    <aside class="no-print">
+      <h2>Dans le même thème</h2>
+      <ul>
+        {voisins.map((a) => (
+          <li>
+            <a href={articleUrl(a)}>{a.data.title}</a>
+          </li>
+        ))}
+      </ul>
+    </aside>
+  )}
+</Base>

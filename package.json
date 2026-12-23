@@ -1,0 +1,36 @@
+{
+  "name": "maths",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "volta": {
+    "node": "24.20.0"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "new": "node scripts/new.mjs",
+    "build": "astro check && astro build && node scripts/pdf.mjs && node scripts/check-dist.mjs",
+    "preview": "astro preview",
+    "format": "prettier --write ."
+  },
+  "dependencies": {
+    "@astrojs/markdown-remark": "^7.4.0",
+    "@astrojs/mdx": "^8.2.1",
+    "@fontsource-variable/source-serif-4": "^5.3.2",
+    "astro": "^7.5.3",
+    "astro-pagefind": "^2.0.1",
+    "jsxgraph": "^1.14.4",
+    "katex": "^0.16.47",
+    "pagefind": "^1.6.0",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "playwright": "^1.66.1",
+    "prettier": "^3.10.3",
+    "prettier-plugin-astro": "^1.1.2",
+    "typescript": "^6.0.3"
+  }
+}

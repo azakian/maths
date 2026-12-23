@@ -1,0 +1,27 @@
+---
+import ArticleList from '../../components/ArticleList.astro';
+import Base from '../../layouts/Base.astro';
+import { getArticles, slugify, type Article } from '../../lib/articles';
+
+export async function getStaticPaths() {
+  const byTag = new Map<string, { label: string; articles: Article[] }>();
+  for (const article of await getArticles()) {
+    for (const label of new Set(article.data.tags)) {
+      const entry = byTag.get(slugify(label)) ?? { label, articles: [] };
+      entry.articles.push(article);
+      byTag.set(slugify(label), entry);
+    }
+  }
+  return [...byTag].map(([tag, props]) => ({ params: { tag }, props }));
+}
+interface Props {
+  label: string;
+  articles: Article[];
+}
+const { label, articles } = Astro.props;
+---
+
+<Base title={`Catégorie : ${label}`} description={`Articles de la catégorie ${label}.`}>
+  <h1>Catégorie : {label}</h1>
+  <ArticleList articles={articles} showTheme />
+</Base>

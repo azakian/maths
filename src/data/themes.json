@@ -1,0 +1,22 @@
+[
+  {
+    "slug": "second-degre",
+    "label": "Second degré",
+    "description": "Discriminant, racines, factorisation et signe du trinôme."
+  },
+  {
+    "slug": "algebre",
+    "label": "Algèbre",
+    "description": "Calcul littéral, polynômes, systèmes et structures."
+  },
+  {
+    "slug": "trigonometrie",
+    "label": "Trigonométrie",
+    "description": "Cercle trigonométrique, formules et équations."
+  },
+  {
+    "slug": "analyse",
+    "label": "Analyse",
+    "description": "Limites, dérivation, intégration et étude de fonctions."
+  }
+]

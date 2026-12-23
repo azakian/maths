@@ -1,0 +1,23 @@
+---
+import { articleUrl, formatDate, themeOf, TYPES, type Article } from '../lib/articles';
+
+interface Props {
+  articles: Article[];
+  showTheme?: boolean;
+}
+const { articles, showTheme = false } = Astro.props;
+---
+
+<ul class="article-list">
+  {articles.map((article) => (
+    <li>
+      <a href={articleUrl(article)}>{article.data.title}</a>
+      {article.data.draft && <strong> (brouillon)</strong>}
+      <p>{article.data.description}</p>
+      <small>
+        {TYPES[article.data.type].label}
+        {showTheme && ` · ${themeOf(article).label}`} · {formatDate(article.data.date)}
+      </small>
+    </li>
+  ))}
+</ul>

@@ -1,0 +1,29 @@
+---
+import ArticleList from '../../components/ArticleList.astro';
+import Base from '../../layouts/Base.astro';
+import { getArticles, themeOf, themes, TYPES, type Theme, type Type } from '../../lib/articles';
+
+export function getStaticPaths() {
+  return themes.map((theme) => ({ params: { theme: theme.slug }, props: { theme } }));
+}
+interface Props {
+  theme: Theme;
+}
+const { theme } = Astro.props;
+const articles = (await getArticles()).filter((a) => themeOf(a).slug === theme.slug);
+const groups = (Object.keys(TYPES) as Type[])
+  .map((type) => ({ type, articles: articles.filter((a) => a.data.type === type) }))
+  .filter((group) => group.articles.length);
+---
+
+<Base title={theme.label} description={theme.description}>
+  <h1>{theme.label}</h1>
+  <p class="lead">{theme.description}</p>
+  {groups.map((group) => (
+    <section>
+      <h2>{TYPES[group.type].pluriel}</h2>
+      <ArticleList articles={group.articles} />
+    </section>
+  ))}
+  {!groups.length && <p>Pas encore d'article.</p>}
+</Base>
