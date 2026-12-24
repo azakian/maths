@@ -16,10 +16,9 @@
       "automerge": false
     },
     {
-      "matchPackageNames": ["katex"],
-      "prBodyNotes": [
-        "⚠️ Ne pas merger tant que `rehype-katex` n'accepte pas cette version de `katex` : le HTML et le CSS des formules viendraient de deux versions différentes, sans que le build échoue."
-      ]
+      "description": "Astro pins its own satteri range: bump both together to keep a single copy",
+      "matchPackageNames": ["satteri", "@astrojs/markdown-satteri"],
+      "groupName": "satteri"
     },
     {
       "description": "Released several times a day, and each merge redeploys the site",
