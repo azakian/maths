@@ -1,0 +1,91 @@
+---
+title: Dérivée de ln
+type: demonstration
+tags: [dérivée, logarithme, limite]
+date: 2026-12-24
+draft: true
+prerequis: [analyse/nombre-derive, analyse/derivee-d-une-fonction-composee]
+---
+
+<Theoreme>
+
+La fonction $\ln$ est dérivable sur $\left]0, +\infty\right[$ et, pour tout $x > 0$,
+
+$$
+\ln'(x) = \frac{1}{x}.
+$$
+
+</Theoreme>
+
+## Avec la définition de e
+
+On utilise la continuité de $\ln$ et la définition de $e$ comme limite :
+
+$$
+\lim_{X \to +\infty} \left(1 + \frac{1}{X}\right)^X = e.
+$$
+
+La limite en $-\infty$ est la même. En effet, avec $X = -Y$ et $Y > 1$ :
+
+$$
+\left(1 - \frac{1}{Y}\right)^{-Y} = \left(\frac{Y}{Y-1}\right)^{Y} = \left(1 + \frac{1}{Y-1}\right)^{Y-1} \times \left(1 + \frac{1}{Y-1}\right) \tendvers{Y \to +\infty} e \times 1 = e.
+$$
+
+<Preuve>
+
+Soit $x > 0$ et $h \neq 0$ tel que $x + h > 0$. Comme $\ln(a) - \ln(b) = \ln\left(\frac{a}{b}\right)$,
+
+$$
+\frac{\ln(x+h) - \ln(x)}{h} = \frac{1}{h} \ln\left(\frac{x+h}{x}\right) = \frac{1}{h} \ln\left(1 + \frac{h}{x}\right).
+$$
+
+Quand $h$ tend vers $0$, $\ln\left(1 + \frac{h}{x}\right)$ tend vers $\ln(1) = 0$ : la forme est indéterminée.
+
+On pose $n = \frac{h}{x}$, soit $h = nx$. Quand $h$ tend vers $0$, $n$ tend vers $0$. Comme $\lambda \ln(a) = \ln(a^\lambda)$, le taux d'accroissement s'écrit
+
+$$
+\frac{\ln(1 + n)}{nx} = \frac{1}{x} \times \frac{1}{n} \ln(1 + n) = \frac{1}{x} \ln\left((1 + n)^{\frac{1}{n}}\right).
+$$
+
+On pose enfin $X = \frac{1}{n}$ :
+
+$$
+\frac{1}{x} \ln\left((1 + n)^{\frac{1}{n}}\right) = \frac{1}{x} \ln\left(\left(1 + \frac{1}{X}\right)^X\right).
+$$
+
+Quand $n$ tend vers $0$ par valeurs positives, $X$ tend vers $+\infty$ ; par valeurs négatives, $X$ tend vers $-\infty$. Dans les deux cas, $\left(1 + \frac{1}{X}\right)^X$ tend vers $e$. Comme $\ln$ est continue en $e$, le taux d'accroissement tend vers
+
+$$
+\frac{1}{x} \ln(e) = \frac{1}{x}.
+$$
+
+</Preuve>
+
+## Avec la dérivée d'une fonction composée
+
+Si l'on sait déjà que $\ln$ est dérivable, on retrouve sa dérivée plus vite. Ce calcul ne prouve pas à lui seul que $\ln$ est dérivable : la formule de la dérivée d'une composée le suppose.
+
+<Preuve>
+
+Soit $f(x) = \ln(x)$ pour $x > 0$ et $g(x) = e^x$ pour $x \in \R$. Pour tout $x > 0$,
+
+$$
+(g \circ f)(x) = e^{\ln(x)} = x, \qquad \text{donc} \qquad (g \circ f)'(x) = 1.
+$$
+
+Or $g'(x) = e^x$. La dérivée de la composée s'écrit donc aussi
+
+$$
+(g \circ f)'(x) = g'(f(x)) \times f'(x) = e^{\ln(x)} \times f'(x) = x\,f'(x).
+$$
+
+Ainsi $x\,f'(x) = 1$, c'est-à-dire $f'(x) = \frac{1}{x}$.
+
+</Preuve>
+
+<Graphe
+  fonctions={['log(x)', 'x > 0 ? 1/x : NaN']}
+  x={[-1, 6]}
+  y={[-3, 4]}
+  legende="La fonction ln (en vert) et sa dérivée (en orange), pour x > 0."
+/>

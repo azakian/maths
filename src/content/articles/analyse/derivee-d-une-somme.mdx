@@ -1,0 +1,38 @@
+---
+title: Dérivée d'une somme
+type: demonstration
+tags: [dérivée, somme]
+date: 2026-12-24
+draft: true
+prerequis: [analyse/nombre-derive]
+---
+
+<Theoreme>
+
+Soit $u$ et $v$ deux fonctions dérivables sur un intervalle ouvert $I$. Alors $u + v$ est dérivable sur $I$ et
+
+$$
+(u + v)' = u' + v'.
+$$
+
+</Theoreme>
+
+<Preuve>
+
+Soit $f = u + v$, $x \in I$ et $h \neq 0$ tel que $x + h \in I$. On regroupe les termes en $u$ et les termes en $v$ :
+
+$$
+\begin{aligned}
+\frac{f(x+h) - f(x)}{h}
+&= \frac{u(x+h) + v(x+h) - u(x) - v(x)}{h} \\
+&= \frac{u(x+h) - u(x)}{h} + \frac{v(x+h) - v(x)}{h}.
+\end{aligned}
+$$
+
+Or $u$ et $v$ sont dérivables en $x$ : les deux taux d'accroissement ont une limite finie quand $h$ tend vers $0$. Donc
+
+$$
+f'(x) = \underbrace{\lim_{h \to 0} \frac{u(x+h) - u(x)}{h}}_{u'(x)} + \underbrace{\lim_{h \to 0} \frac{v(x+h) - v(x)}{h}}_{v'(x)} = u'(x) + v'(x).
+$$
+
+</Preuve>

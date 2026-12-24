@@ -23,11 +23,19 @@ $$
 f'(a) = \deriv{f}{x}(a) = \lim_{h \to 0} \frac{f(a+h) - f(a)}{h}.
 $$
 
+En posant $x = a + h$, qui tend vers $a$ quand $h$ tend vers $0$, on obtient une forme équivalente :
+
+$$
+f'(a) = \lim_{x \to a} \frac{f(x) - f(a)}{x - a}.
+$$
+
 </Definition>
 
 ## Tangente
 
-Quand $h$ tend vers $0$, la droite sécante se rapproche de la tangente à la courbe au point d'abscisse $a$. Sa pente est $f'(a)$, donc son équation est
+Quand $h$ tend vers $0$, la droite sécante se rapproche de la tangente à la courbe au point d'abscisse $a$. Sa pente est $f'(a)$, donc son équation est de la forme $y = f'(a)\,x + p$.
+
+La tangente passe par le point $A(a \,; f(a))$, donc $f(a) = f'(a) \times a + p$, soit $p = f(a) - f'(a) \times a$. En remplaçant $p$, on obtient
 
 $$
 y = f'(a)(x - a) + f(a).
@@ -68,7 +76,13 @@ $$
 f(a+h) - f(a) = h \times \frac{f(a+h) - f(a)}{h}.
 $$
 
-Quand $h$ tend vers $0$, le second facteur tend vers $f'(a)$, qui est fini. Le produit tend donc vers $0 \times f'(a) = 0$, c'est-à-dire $f(a+h) \tendvers{h \to 0} f(a)$.
+Quand $h$ tend vers $0$, le second facteur a une limite finie, car $f$ est dérivable en $a$. Donc
+
+$$
+\lim_{h \to 0} \bigl(f(a+h) - f(a)\bigr) = \lim_{h \to 0} h \times \underbrace{\lim_{h \to 0} \frac{f(a+h) - f(a)}{h}}_{f'(a)} = 0 \times f'(a) = 0,
+$$
+
+c'est-à-dire $f(a+h) \tendvers{h \to 0} f(a)$.
 
 </Preuve>
 

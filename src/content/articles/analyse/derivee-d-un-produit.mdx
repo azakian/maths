@@ -1,0 +1,48 @@
+---
+title: Dérivée d'un produit
+type: demonstration
+tags: [dérivée, produit]
+date: 2026-12-24
+draft: true
+prerequis: [analyse/nombre-derive]
+---
+
+<Theoreme>
+
+Soit $u$ et $v$ deux fonctions dérivables sur un intervalle ouvert $I$. Alors $uv$ est dérivable sur $I$ et
+
+$$
+(uv)' = u'v + v'u.
+$$
+
+</Theoreme>
+
+<Preuve>
+
+Soit $f = uv$, $a \in I$ et $h \neq 0$ tel que $a + h \in I$. On ajoute et on retranche $u(a)\,v(a+h)$ au numérateur, puis on factorise :
+
+$$
+\begin{aligned}
+\frac{f(a+h) - f(a)}{h}
+&= \frac{u(a+h)\,v(a+h) - u(a)\,v(a)}{h} \\
+&= \frac{u(a+h)\,v(a+h) - u(a)\,v(a+h) + u(a)\,v(a+h) - u(a)\,v(a)}{h} \\
+&= \frac{u(a+h) - u(a)}{h} \times v(a+h) + \frac{v(a+h) - v(a)}{h} \times u(a).
+\end{aligned}
+$$
+
+Quand $h$ tend vers $0$ :
+
+- les deux taux d'accroissement ont une limite finie, car $u$ et $v$ sont dérivables en $a$ ;
+- $v(a+h)$ tend vers $v(a)$, car une fonction dérivable est continue.
+
+Donc
+
+$$
+\begin{aligned}
+f'(a)
+&= \underbrace{\lim_{h \to 0} \frac{u(a+h) - u(a)}{h}}_{u'(a)} \times v(a) + \underbrace{\lim_{h \to 0} \frac{v(a+h) - v(a)}{h}}_{v'(a)} \times u(a) \\
+&= u'(a)\,v(a) + v'(a)\,u(a).
+\end{aligned}
+$$
+
+</Preuve>

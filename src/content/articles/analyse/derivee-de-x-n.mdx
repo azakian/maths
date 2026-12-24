@@ -1,0 +1,72 @@
+---
+title: Dérivée de xⁿ
+type: demonstration
+tags: [dérivée, puissance, binôme de Newton]
+date: 2026-12-24
+draft: true
+prerequis: [analyse/derivee-d-un-produit, analyse/derivee-de-1-u]
+---
+
+<Theoreme>
+
+Soit $n \in \Z$ et $f(x) = x^n$, définie sur $\R$ si $n \geq 0$ et sur $\R^*$ si $n < 0$. Alors $f$ est dérivable en tout point $x$ de son ensemble de définition et
+
+$$
+f'(x) = n\,x^{n-1}.
+$$
+
+Pour $n = 0$, $f$ est constante et sa dérivée est nulle, y compris en $0$.
+
+</Theoreme>
+
+## Exposant positif ($n > 0$)
+
+<Preuve>
+
+Soit $n \geq 1$, $x \in \R$ et $h \neq 0$. D'après le binôme de Newton,
+
+$$
+(x+h)^n = \sum_{k=0}^{n} \binom{n}{k} x^k h^{n-k}.
+$$
+
+Le terme $k = n$ vaut $x^n$ et se simplifie avec $-x^n$. Tous les autres contiennent $h$ en facteur :
+
+$$
+\begin{aligned}
+\frac{(x+h)^n - x^n}{h}
+&= \frac{1}{h} \sum_{k=0}^{n-1} \binom{n}{k} x^k h^{n-k} \\
+&= \sum_{k=0}^{n-1} \binom{n}{k} x^k h^{n-1-k} \\
+&= h^{n-1} + \binom{n}{1} x\,h^{n-2} + \dots + \binom{n}{n-1} x^{n-1}.
+\end{aligned}
+$$
+
+Quand $h$ tend vers $0$, tous les termes tendent vers $0$ sauf le dernier, celui de $k = n - 1$, qui ne dépend pas de $h$. Donc
+
+$$
+f'(x) = \binom{n}{n-1} x^{n-1} = \frac{n!}{(n-1)! \times 1!}\,x^{n-1} = n\,x^{n-1}.
+$$
+
+</Preuve>
+
+## Exposant négatif ($n < 0$)
+
+Le binôme de Newton ne s'applique plus. On se ramène au cas positif avec la dérivée d'un produit.
+
+<Preuve>
+
+Soit $n \geq 1$ et, pour $x \neq 0$, $f(x) = x^n$ et $g(x) = x^{-n}$. La fonction $g = \frac{1}{f}$ est dérivable sur $\left]-\infty, 0\right[$ et sur $\left]0, +\infty\right[$, car $f$ y est dérivable et ne s'annule pas.
+
+Pour tout $x \neq 0$, $f(x)\,g(x) = x^n \times x^{-n} = 1$. On dérive ce produit constant :
+
+$$
+\begin{aligned}
+f'(x)\,g(x) + f(x)\,g'(x) &= 0 \\
+n\,x^{n-1} \times x^{-n} + x^n\,g'(x) &= 0 \\
+x^n\,g'(x) &= -n\,x^{-1} \\
+g'(x) &= -n\,x^{-1} \times x^{-n} = -n\,x^{-n-1}.
+\end{aligned}
+$$
+
+Avec $m = -n$, qui est un entier strictement négatif, on a $g(x) = x^m$ et $g'(x) = m\,x^{m-1}$ : la formule est la même que pour un exposant positif.
+
+</Preuve>

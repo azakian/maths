@@ -1,0 +1,81 @@
+---
+title: Dérivée d'une fonction composée
+type: demonstration
+tags: [dérivée, fonction composée]
+date: 2026-12-24
+draft: true
+prerequis: [analyse/nombre-derive]
+---
+
+<Theoreme>
+
+Soit $I$ et $J$ deux intervalles ouverts, $f : I \to \R$ et $g : J \to \R$ avec $f(I) \subset J$. Soit $x \in I$. Si $f$ est dérivable en $x$ et si $g$ est dérivable en $f(x)$, alors $g \circ f$ est dérivable en $x$ et
+
+$$
+(g \circ f)'(x) = g'(f(x)) \times f'(x).
+$$
+
+</Theoreme>
+
+## Rappel
+
+Si une fonction $z$ est dérivable en $x$, son nombre dérivé est la limite de son taux d'accroissement :
+
+$$
+z'(x) = \lim_{h \to 0} \frac{z(x+h) - z(x)}{h}.
+$$
+
+On applique cette définition à $z = g \circ f$. Dans la suite, $h \neq 0$ et $x + h \in I$.
+
+## Cas général
+
+On suppose d'abord que $f(x+h) \neq f(x)$ pour tout $h \neq 0$ assez proche de $0$.
+
+<Preuve>
+
+On multiplie et on divise par $f(x+h) - f(x)$, puis on échange les dénominateurs :
+
+$$
+\begin{aligned}
+(g \circ f)'(x)
+&= \lim_{h \to 0} \frac{(g \circ f)(x+h) - (g \circ f)(x)}{h} \\
+&= \lim_{h \to 0} \frac{(g \circ f)(x+h) - (g \circ f)(x)}{h} \times \frac{f(x+h) - f(x)}{f(x+h) - f(x)} \\
+&= \lim_{h \to 0} \frac{(g \circ f)(x+h) - (g \circ f)(x)}{f(x+h) - f(x)} \times \frac{f(x+h) - f(x)}{h} \\
+&= \lim_{h \to 0} \frac{(g \circ f)(x+h) - (g \circ f)(x)}{f(x+h) - f(x)} \times \underbrace{\lim_{h \to 0} \frac{f(x+h) - f(x)}{h}}_{f'(x)}.
+\end{aligned}
+$$
+
+La dernière égalité est valable si les deux limites existent. La seconde vaut $f'(x)$, il reste à calculer la première. Or $(g \circ f)(x) = g(f(x))$, donc
+
+$$
+(g \circ f)'(x) = \lim_{h \to 0} \frac{g(f(x+h)) - g(f(x))}{f(x+h) - f(x)} \times f'(x).
+$$
+
+On pose $X = f(x+h) - f(x)$, soit $f(x+h) = f(x) + X$. Comme $f$ est dérivable en $x$, elle y est continue : $X$ tend vers $0$ quand $h$ tend vers $0$. Donc
+
+$$
+(g \circ f)'(x) = \underbrace{\lim_{X \to 0} \frac{g(f(x) + X) - g(f(x))}{X}}_{g'(f(x))} \times f'(x).
+$$
+
+On reconnaît le taux d'accroissement de $g$ au point $f(x)$. Sa limite existe et vaut $g'(f(x))$, car $g$ est dérivable en $f(x)$. On obtient
+
+$$
+(g \circ f)'(x) = g'(f(x)) \times f'(x).
+$$
+
+</Preuve>
+
+## Cas où f(x+h) = f(x)
+
+Il reste le cas où $f(x+h) = f(x)$ pour des $h \neq 0$ aussi proches de $0$ que l'on veut, par exemple si $f$ est constante. On ne peut alors pas diviser par $f(x+h) - f(x)$.
+
+<Preuve>
+
+Pour ces valeurs de $h$, le taux d'accroissement de $f$ est nul. Comme il a pour limite $f'(x)$ quand $h$ tend vers $0$, on a $f'(x) = 0$. Il faut donc montrer que le taux d'accroissement de $g \circ f$ tend vers $g'(f(x)) \times 0 = 0$.
+
+- Pour les $h$ tels que $f(x+h) = f(x)$, on a $g(f(x+h)) - g(f(x)) = 0$ : le taux est nul.
+- Pour les autres $h$, s'il y en a aussi près de $0$ que l'on veut, le calcul du cas général s'applique : le taux tend vers $g'(f(x)) \times f'(x) = 0$.
+
+Dans les deux cas le taux tend vers $0$, donc $(g \circ f)'(x) = 0 = g'(f(x)) \times f'(x)$.
+
+</Preuve>
