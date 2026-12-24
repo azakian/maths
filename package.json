@@ -22,7 +22,7 @@
     "astro": "^7.5.3",
     "astro-pagefind": "^2.0.1",
     "jsxgraph": "^1.14.4",
-    "katex": "^0.16.47",
+    "katex": "^0.18.0",
     "pagefind": "^1.6.0",
     "rehype-katex": "^7.0.1",
     "remark-math": "^6.0.0"
