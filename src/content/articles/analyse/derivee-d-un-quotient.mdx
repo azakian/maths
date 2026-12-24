@@ -1,0 +1,54 @@
+---
+title: Dérivée d'un quotient
+type: demonstration
+tags: [dérivée, quotient]
+date: 2026-12-24
+draft: true
+prerequis: [analyse/derivee-d-un-produit, analyse/derivee-de-1-u]
+---
+
+<Theoreme>
+
+Soit $u$ et $v$ deux fonctions dérivables sur un intervalle ouvert $I$. On suppose que $v$ ne s'annule pas sur $I$. Alors $\frac{u}{v}$ est dérivable sur $I$ et
+
+$$
+\left(\frac{u}{v}\right)' = \frac{u'v - v'u}{v^2}.
+$$
+
+</Theoreme>
+
+<Preuve>
+
+On écrit le quotient comme un produit :
+
+$$
+\frac{u}{v} = u \times \frac{1}{v}.
+$$
+
+La fonction $v$ est dérivable et ne s'annule pas, donc $\frac{1}{v}$ est dérivable sur $I$ et
+
+$$
+\left(\frac{1}{v}\right)' = -\frac{v'}{v^2}.
+$$
+
+On applique alors la formule de la dérivée d'un produit :
+
+$$
+\begin{aligned}
+\left(u \times \frac{1}{v}\right)'
+&= u' \times \frac{1}{v} + \left(\frac{1}{v}\right)' \times u \\
+&= \frac{u'}{v} - \frac{v'}{v^2} \times u \\
+&= \frac{u'v}{v^2} - \frac{v'u}{v^2} \\
+&= \frac{u'v - v'u}{v^2}.
+\end{aligned}
+$$
+
+</Preuve>
+
+La dérivée de $\frac{1}{v}$ est le cas particulier où $u$ est la fonction constante égale à $1$. Comme $u' = 0$, on retrouve
+
+$$
+\left(\frac{1}{v}\right)' = \frac{0 \times v - v' \times 1}{v^2} = -\frac{v'}{v^2}.
+$$
+
+Ce n'est pas une nouvelle démonstration de cette formule, puisque celle du quotient l'utilise.

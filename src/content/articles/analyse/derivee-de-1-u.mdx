@@ -30,10 +30,14 @@ $$
 
 Quand $h$ tend vers $0$ :
 
-- le premier facteur tend vers $-u'(x)$, car $u$ est dérivable en $x$ ;
+- le taux d'accroissement de $u$ a une limite finie, car $u$ est dérivable en $x$ ;
 - $u(x+h)$ tend vers $u(x)$, car une fonction dérivable est continue. Comme $u(x) \neq 0$, le second facteur tend vers $\frac{1}{u(x)^2}$.
 
-Le produit tend donc vers $-\frac{u'(x)}{u(x)^2}$.
+Donc
+
+$$
+\left(\frac{1}{u}\right)'(x) = -\underbrace{\lim_{h \to 0} \frac{u(x+h) - u(x)}{h}}_{u'(x)} \times \frac{1}{u(x)^2} = -\frac{u'(x)}{u(x)^2}.
+$$
 
 </Preuve>
 
