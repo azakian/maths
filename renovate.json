@@ -1,0 +1,40 @@
+{
+  "$schema": "https://docs.renovatebot.com/renovate-schema.json",
+  "extends": ["config:best-practices", ":disableDependencyDashboard"],
+  "automerge": true,
+  "platformAutomerge": false,
+  "packageRules": [
+    {
+      "description": "Majors are merged by hand",
+      "matchUpdateTypes": ["major"],
+      "automerge": false
+    },
+    {
+      "description": "Before 1.0, a minor can break like a major",
+      "matchUpdateTypes": ["minor"],
+      "matchCurrentVersion": "/^[~^]?0\\./",
+      "automerge": false
+    },
+    {
+      "matchPackageNames": ["katex"],
+      "prBodyNotes": [
+        "⚠️ Ne pas merger tant que `rehype-katex` n'accepte pas cette version de `katex` : le HTML et le CSS des formules viendraient de deux versions différentes, sans que le build échoue."
+      ]
+    },
+    {
+      "description": "Released several times a day, and each merge redeploys the site",
+      "matchPackageNames": ["ghcr.io/renovatebot/renovate"],
+      "schedule": ["* 0-5 * * 1"]
+    }
+  ],
+  "customManagers": [
+    {
+      "customType": "regex",
+      "managerFilePatterns": ["/^\\.github/workflows/renovate\\.yml$/"],
+      "matchStrings": [
+        "RENOVATE_IMAGE: (?<depName>[^:\\s]+):(?<currentValue>[^@\\s]+)@(?<currentDigest>sha256:[a-f0-9]+)"
+      ],
+      "datasourceTemplate": "docker"
+    }
+  ]
+}

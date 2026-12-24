@@ -1,0 +1,26 @@
+name: Renovate
+
+on:
+  schedule:
+    # A PR is merged by the run that follows its green build
+    - cron: '17 */6 * * *'
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: renovate
+  cancel-in-progress: false
+
+jobs:
+  renovate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      RENOVATE_IMAGE: ghcr.io/renovatebot/renovate:45.50.3@sha256:9aeb165cca4ab159bf66dcb195513139affc761a6c64966c2657ba16e3a48880
+    steps:
+      - run: docker run --rm -e RENOVATE_TOKEN -e RENOVATE_REPOSITORIES "$RENOVATE_IMAGE"
+        env:
+          # Not GITHUB_TOKEN: its merges would not trigger the deployment
+          RENOVATE_TOKEN: ${{ secrets.RENOVATE_TOKEN }}
+          RENOVATE_REPOSITORIES: ${{ github.repository }}

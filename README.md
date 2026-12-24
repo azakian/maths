@@ -10,15 +10,16 @@ publié sur <https://azakian.github.io/maths/>. Format web & pdf
 
 Le site est statique, construit avec [Astro](https://astro.build). KaTeX compose les formules, JSXGraph trace les figures et Pagefind fournit la recherche.
 
-| Emplacement                     | Rôle                                                                               |
-| ------------------------------- | ---------------------------------------------------------------------------------- |
-| `src/content/articles/<theme>/` | Les articles, seule source du contenu                                              |
-| `src/content.config.ts`         | Les champs autorisés en tête d'article                                             |
-| `src/data/`                     | Les thèmes (`themes.json`) et les notations LaTeX (`macros.json`)                  |
-| `src/components/`               | Les encadrés, graphes et figures utilisables dans un article                       |
-| `src/pages/`                    | Les pages : accueil, thème, article, tag et journal chronologique                  |
-| `scripts/`                      | La création d'un article, la génération des PDF et les contrôles du site construit |
-| `.github/workflows/deploy.yml`  | La construction et le déploiement                                                  |
+| Emplacement                      | Rôle                                                                               |
+| -------------------------------- | ---------------------------------------------------------------------------------- |
+| `src/content/articles/<theme>/`  | Les articles, seule source du contenu                                              |
+| `src/content.config.ts`          | Les champs autorisés en tête d'article                                             |
+| `src/data/`                      | Les thèmes (`themes.json`) et les notations LaTeX (`macros.json`)                  |
+| `src/components/`                | Les encadrés, graphes et figures utilisables dans un article                       |
+| `src/pages/`                     | Les pages : accueil, thème, article, tag et journal chronologique                  |
+| `scripts/`                       | La création d'un article, la génération des PDF et les contrôles du site construit |
+| `.github/workflows/deploy.yml`   | La construction et le déploiement                                                  |
+| `.github/workflows/renovate.yml` | La mise à jour des dépendances, réglée par `renovate.json`                         |
 
 ## Écrire un article
 
@@ -92,6 +93,17 @@ flowchart TD
 | Thème non déclaré, prérequis introuvable ou en brouillon    | `astro build`            |
 | Figure ou fonction impossible à tracer                      | `scripts/pdf.mjs`        |
 | Formule LaTeX invalide, lien interne mort ou PDF manquant   | `scripts/check-dist.mjs` |
+
+## Mises à jour des dépendances
+
+[Renovate](https://docs.renovatebot.com) passe toutes les six heures et ouvre une pull request par mise à jour.
+
+| Mise à jour                                              | Merge                                            |
+| -------------------------------------------------------- | ------------------------------------------------ |
+| Correctif, ou mineure d'un paquet en version 1.0 ou plus | Automatique, au passage qui suit un build réussi |
+| Majeure, ou mineure d'un paquet en version `0.x`         | À la main                                        |
+
+Le secret `RENOVATE_TOKEN` contient un token GitHub _fine-grained_ limité à ce dépôt. Quand il expire, le workflow Renovate échoue : en créer un nouveau avec Contents, Pull requests, Workflows, Commit statuses et Issues en écriture, et Dependabot alerts en lecture.
 
 ## Construire en local
 
