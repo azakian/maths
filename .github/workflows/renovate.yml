@@ -19,7 +19,8 @@ jobs:
     env:
       RENOVATE_IMAGE: ghcr.io/renovatebot/renovate:45.50.3@sha256:9aeb165cca4ab159bf66dcb195513139affc761a6c64966c2657ba16e3a48880
     steps:
-      - run: docker run --rm -e RENOVATE_TOKEN -e RENOVATE_REPOSITORIES "$RENOVATE_IMAGE"
+      # Renovate only reports a refused PR creation at debug level, and still exits 0
+      - run: docker run --rm -e LOG_LEVEL=debug -e RENOVATE_TOKEN -e RENOVATE_REPOSITORIES "$RENOVATE_IMAGE"
         env:
           # Not GITHUB_TOKEN: its merges would not trigger the deployment
           RENOVATE_TOKEN: ${{ secrets.RENOVATE_TOKEN }}
