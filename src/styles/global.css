@@ -154,11 +154,6 @@ h2 {
   text-transform: uppercase;
 }
 
-.themes {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(18rem, 100%), 1fr));
-  gap: 0 2.5rem;
-}
 .themes section {
   border-top: 1px solid var(--trait);
   margin-top: 1.5rem;
@@ -170,6 +165,21 @@ h2 {
 .themes ul {
   margin: 0.5rem 0 0;
   padding-left: 1.1rem;
+}
+.recent {
+  margin-top: 3rem;
+  color: var(--discret);
+  font-size: 0.875rem;
+}
+.recent h2 {
+  margin: 0;
+  font-size: inherit;
+  font-weight: 500;
+}
+.recent ul {
+  margin: 0.25rem 0 0;
+  padding: 0;
+  list-style: none;
 }
 .article-list {
   padding: 0;

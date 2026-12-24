@@ -1,5 +1,4 @@
 ---
-import ArticleList from '../components/ArticleList.astro';
 import Base from '../layouts/Base.astro';
 import { articleUrl, getArticles, themeOf, themes, TYPES, url } from '../lib/articles';
 
@@ -21,7 +20,7 @@ const sections = themes.map((theme) => ({
         </h2>
         {articles.length > 0 && (
           <ul>
-            {articles.slice(0, 5).map((a) => (
+            {articles.map((a) => (
               <li>
                 <a href={articleUrl(a)}>{a.data.title}</a> <small>{TYPES[a.data.type].label}</small>
               </li>
@@ -32,6 +31,14 @@ const sections = themes.map((theme) => ({
     ))}
   </div>
 
-  <h2>Derniers ajouts</h2>
-  <ArticleList articles={articles.slice(0, 5)} showTheme />
+  <section class="recent">
+    <h2>Derniers ajouts</h2>
+    <ul>
+      {articles.slice(0, 3).map((a) => (
+        <li>
+          <a href={articleUrl(a)}>{a.data.title}</a>
+        </li>
+      ))}
+    </ul>
+  </section>
 </Base>
