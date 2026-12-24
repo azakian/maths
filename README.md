@@ -4,7 +4,7 @@
 
 # Maths de Zak
 
-Carnet de cours, de démonstrations et d'exercices de maths, publié sur <https://azakian.github.io/maths/>. Un fichier MDX donne une page web et un PDF.
+publié sur <https://azakian.github.io/maths/>. Format web & pdf
 
 ## L'existant
 
