@@ -58,7 +58,7 @@ Laisser une ligne vide après une balise ouvrante et avant une balise fermante, 
 
 ```mermaid
 flowchart TD
-  mdx["Article MDX<br/>src/content/articles/"] --> check["astro check<br/>vérifie les types et les champs"]
+  mdx["Article MDX<br/>src/content/articles/"] --> check["astro sync puis tsc<br/>vérifie les types et les champs"]
   check --> build["astro build<br/>génère les pages et l'index de recherche"]
   build --> html["Page web<br/>dist/theme/article/index.html"]
   html --> print["scripts/pdf.mjs<br/>imprime chaque page avec Chromium"]
@@ -89,7 +89,7 @@ flowchart TD
 | Ce qui bloque la publication                                | Détecté par              |
 | ----------------------------------------------------------- | ------------------------ |
 | Fichier mal formaté (hors `.mdx`)                           | `prettier --check`       |
-| Erreur de type, champ inconnu ou invalide en tête d'article | `astro check`            |
+| Erreur de type, champ inconnu ou invalide en tête d'article | `astro sync` puis `tsc`  |
 | Thème non déclaré, prérequis introuvable ou en brouillon    | `astro build`            |
 | Figure ou fonction impossible à tracer                      | `scripts/pdf.mjs`        |
 | Formule LaTeX invalide, lien interne mort ou PDF manquant   | `scripts/check-dist.mjs` |
